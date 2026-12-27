@@ -1,0 +1,11 @@
+{
+  "elections": [
+    {"date": "2027-03-07", "label": "7 Μαρτίου"},
+    {"date": "2027-07-25", "label": "25 Ιουλίου"}
+  ],
+  "simulations": 100000,
+  "half_life_days": 7,
+  "first_poll_date": "2026-06-01",
+  "elas_pasok_correlation": -0.3,
+  "drift_per_month": [0, 2.54, 3.59, 4.44, 5.16, 5.86, 6.18, 6.52]
+}
