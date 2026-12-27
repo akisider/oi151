@@ -8,10 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-  issues: write
+  contents: read
 
 concurrency:
   group: update
@@ -20,12 +17,12 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -42,14 +39,33 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Η σελίδα για δοκιμή (κατέβασμα από το τρέξιμο)
+        uses: actions/upload-artifact@v4
         with:
+          name: selida
           path: public
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          retention-days: 14
       - name: Ειδοποίηση αν κάτι θέλει έλεγχο
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python src/notify.py
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.PUBLISH == 'true'
+        with:
+          path: public
+
+  # Δημόσια σελίδα: τρέχει μόνο αν υπάρχει η μεταβλητή PUBLISH με τιμή true
+  publish:
+    needs: update
+    if: vars.PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

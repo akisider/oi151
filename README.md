@@ -1,22 +1,21 @@
 # Οι 151
 
-Πρόβλεψη για τις επόμενες βουλευτικές εκλογές: μέσος όρος δημοσκοπήσεων, προσομοίωση και σελίδα που ενημερώνεται μόνη της δύο φορές τη μέρα.
+Πρόβλεψη για τις επόμενες βουλευτικές εκλογές: μέσος όρος δημοσκοπήσεων, προσομοίωση και σελίδα που φτιάχνεται ξανά δύο φορές τη μέρα.
 
-## Στήσιμο (μία φορά)
+## Δοκιμή, χωρίς δημοσίευση
 
-1. Φτιάξε στο GitHub ένα νέο, άδειο repository με όνομα `oi151`. Στο δωρεάν πακέτο πρέπει να είναι **public**, οπότε ο κώδικας και η σελίδα θα είναι δημόσια.
-2. Στο repository: **Settings > Pages > Build and deployment > Source: GitHub Actions**. Κάν' το πριν ανεβάσεις τα αρχεία.
-3. Στον υπολογιστή σου, μέσα στον φάκελο:
+Αυτή είναι η τωρινή κατάσταση. Τα δεδομένα ενημερώνονται δύο φορές τη μέρα, αλλά η σελίδα δεν βγαίνει δημόσια.
 
-   ```
-   git init -b main
-   git add .
-   git commit -m "Πρώτη έκδοση"
-   git remote add origin https://github.com/ΟΝΟΜΑ_ΣΟΥ/oi151.git
-   git push -u origin main
-   ```
+Για να τη δεις: **Actions > το τελευταίο τρέξιμο > Artifacts > selida**. Κατεβάζεις το zip και ανοίγεις το `index.html`.
 
-4. Στην καρτέλα **Actions** δες αν το τρέξιμο έγινε πράσινο. Η σελίδα θα είναι στο `https://ΟΝΟΜΑ_ΣΟΥ.github.io/oi151/`.
+## Δημοσίευση
+
+1. Στο δωρεάν πακέτο το repository πρέπει να γίνει public: **Settings > General > Danger Zone > Change visibility**.
+2. **Settings > Pages > Source: GitHub Actions**.
+3. **Settings > Secrets and variables > Actions > Variables > New repository variable**: όνομα `PUBLISH`, τιμή `true`.
+4. **Actions > Ενημέρωση πρόβλεψης > Run workflow**.
+
+Για να σταματήσουν οι ενημερώσεις της δημόσιας σελίδας, σβήσε τη μεταβλητή. Για να κατέβει η σελίδα: **Settings > Pages > Unpublish site**.
 
 Ειδοποιήσεις: το πρόγραμμα ανοίγει ένα issue όταν κάτι θέλει έλεγχο. Για να σου έρχεται email, πάτησε **Watch > All Activity** στο repository.
 
