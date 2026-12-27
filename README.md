@@ -2,20 +2,17 @@
 
 Πρόβλεψη για τις επόμενες βουλευτικές εκλογές: μέσος όρος δημοσκοπήσεων, προσομοίωση και σελίδα που φτιάχνεται ξανά δύο φορές τη μέρα.
 
-## Δοκιμή, χωρίς δημοσίευση
-
-Αυτή είναι η τωρινή κατάσταση. Τα δεδομένα ενημερώνονται δύο φορές τη μέρα, αλλά η σελίδα δεν βγαίνει δημόσια.
-
-Για να τη δεις: **Actions > το τελευταίο τρέξιμο > Artifacts > selida**. Κατεβάζεις το zip και ανοίγεις το `index.html`.
-
 ## Δημοσίευση
 
-1. Στο δωρεάν πακέτο το repository πρέπει να γίνει public: **Settings > General > Danger Zone > Change visibility**.
+1. Στο δωρεάν πακέτο το repository πρέπει να είναι public: **Settings > General > Danger Zone > Change visibility**.
 2. **Settings > Pages > Source: GitHub Actions**.
-3. **Settings > Secrets and variables > Actions > Variables > New repository variable**: όνομα `PUBLISH`, τιμή `true`.
-4. **Actions > Ενημέρωση πρόβλεψης > Run workflow**.
+3. **Actions > Ενημέρωση πρόβλεψης > Run workflow**.
 
-Για να σταματήσουν οι ενημερώσεις της δημόσιας σελίδας, σβήσε τη μεταβλητή. Για να κατέβει η σελίδα: **Settings > Pages > Unpublish site**.
+Η σελίδα βγαίνει στο `https://akisider.github.io/oi151/` και ενημερώνεται δύο φορές τη μέρα.
+
+- **Παύση ενημερώσεων:** Settings > Secrets and variables > Actions > Variables, νέα μεταβλητή `PUBLISH` με τιμή `false`.
+- **Κατέβασμα της σελίδας:** Settings > Pages > Unpublish site.
+- **Μηχανές αναζήτησης:** όσο είναι δοκιμαστική, το `site/template.html` έχει `noindex` και την ένδειξη «Δοκιμαστική έκδοση». Σβήσε και τα δύο στην κανονική κυκλοφορία.
 
 Ειδοποιήσεις: το πρόγραμμα ανοίγει ένα issue όταν κάτι θέλει έλεγχο. Για να σου έρχεται email, πάτησε **Watch > All Activity** στο repository.
 

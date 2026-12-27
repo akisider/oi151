@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8"><title>Οι 151</title>
 <meta name="claude:search" content="Σελίδα εκλογικής πρόβλεψης για τις επόμενες ελληνικές βουλευτικές εκλογές. Δείχνει πιθανότητες αυτοδυναμίας, συνασπισμών και εισόδου στη Βουλή, με εύρος εδρών ανά κόμμα, ιστορικό πιθανοτήτων και επιλογή ημερομηνίας και ορίου εισόδου. Election forecast, poll aggregator, Monte Carlo seat model.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&display=swap">
 <style>
@@ -75,7 +76,7 @@ const D=/*DATA*/null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),$=i=>document.getElementById(i),q=n=>document.querySelector(`[name=${n}]:checked`).value,css=v=>`var(--${v})`;
 const NM={ND:'ΝΔ',ELAS:'ΕΛΑΣ',PASOK:'ΠΑΣΟΚ',EL:'Ελλ. Λύση',KKE:'ΚΚΕ',PE:'Πλεύση',SYM:'Συμμαχία Ελλήνων',ELP:'Ελπίδα',FL:'Φωνή Λογικής',M25:'ΜέΡΑ25',SYR:'ΣΥΡΙΖΑ',NIKI:'ΝΙΚΗ'},K=Object.keys(NM);
 const pc=v=>v<1?'<1%':v>99?'>99%':Math.round(v)+'%',g=v=>v.toFixed(1).replace('.',',');
-$('up').textContent=`Δημοσκοπήσεις έως ${D.updated}`;
+$('up').textContent=`Δοκιμαστική έκδοση. Δημοσκοπήσεις έως ${D.updated}`;
 $('dd').innerHTML=D.dates.map((d,i)=>`<label><input type="radio" name="d" id="d${i}" value="${esc(d.id)}"${i==Math.min(1,D.dates.length-1)?' checked':''}>${esc(d.label)}</label>`).join('');
 const MO=['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
 const cur=()=>D.sc[q('d')+q('t')];

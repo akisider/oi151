@@ -51,14 +51,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: python src/notify.py
       - uses: actions/upload-pages-artifact@v3
-        if: vars.PUBLISH == 'true'
+        if: vars.PUBLISH != 'false'
         with:
           path: public
 
-  # Δημόσια σελίδα: τρέχει μόνο αν υπάρχει η μεταβλητή PUBLISH με τιμή true
+  # Δημόσια σελίδα: για να σταματήσει, βάλε τη μεταβλητή PUBLISH με τιμή false
   publish:
     needs: update
-    if: vars.PUBLISH == 'true'
+    if: vars.PUBLISH != 'false'
     runs-on: ubuntu-latest
     permissions:
       pages: write
