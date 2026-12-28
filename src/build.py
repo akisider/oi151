@@ -46,14 +46,16 @@ def main():
     share = w / w.sum() * 100
 
     rows = model.past_errors()
-    base = model.error_scale(rows)
+    early = model.past_errors("two_months_before.csv")
+    fit = model.fit_errors(rows)
+    final = lambda v: model.final_sd(v, fit)
     n, corr = cfg["simulations"], cfg["elas_pasok_correlation"]
     dates = [dict(id="now", label="σήμερα", days=0)]
     for i, e in enumerate(cfg["elections"]):
         d = dt.date.fromisoformat(e["date"])
         if d >= a.today:
             dates.append(dict(id=f"e{i}", label=e["label"], days=(d - last).days))
-    sc = {f"{d['id']}{t}": model.summary(avg, model.scale_at(base, d["days"], cfg["drift_per_month"]), t, n, corr)
+    sc = {f"{d['id']}{t}": model.summary(avg, lambda v, days=d["days"]: model.total_sd(v, days, fit, cfg), t, n, corr)
           for d in dates for t in (3, 5)}
 
     # Ιστορικό: σταθεροί μήνες έως 5/2026, μετά το τέλος κάθε μήνα και η τελευταία μέτρηση
@@ -69,11 +71,12 @@ def main():
     history.append((month_key(last), avg))
     h = []
     for k, v in history:
-        s = model.summary(v, base, 3, n, corr)
+        s = model.summary(v, final, 3, n, corr)
         h.append([k, s["maj"], s["ndpas"]])
 
     simple, ours, tested = model.check(P, hl)
-    cov, ncov = model.coverage(rows)
+    cov, ncov = model.coverage(rows, rows)
+    cov2, ncov2 = model.coverage(rows, early, cfg)
     shown = sorted((i for i in range(len(polls)) if share[i] >= 1), key=lambda i: -share[i])
     r1 = lambda v: None if v is None else round(v, 1)
     out = dict(
@@ -81,7 +84,7 @@ def main():
         p=[[polls[i]["firm"], polls[i]["end"].strftime("%d/%m"), round(float(share[i]))] + [r1(polls[i]["votes"][k]) for k in PARTIES] for i in shown],
         now=[round(float(v), 1) for v in avg],
         hs=[[f, int((P.firm == f).sum())] + [round(float(v), 1) for v in house[f][:6]] for f in house],
-        bt=[[e, round(p, 1), r] for e, party, p, r in rows if party == "ΝΔ"], cov=cov, ncov=ncov,
+        bt=[[e, round(p, 1), r] for e, party, p, r, _ in rows if party == "ΝΔ"], cov=cov, ncov=ncov, cov2=cov2, ncov2=ncov2,
         test=None if ours is None else [round(simple, 2), round(ours, 2), tested], total=len(polls))
     blob = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")

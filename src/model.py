@@ -85,26 +85,50 @@ def shape(v):
     return np.sqrt(v * (100 - v)) / 100
 
 
-def past_errors():
-    with open(ROOT / "data" / "past_elections.csv", encoding="utf-8-sig") as f:
-        return [(r["election"], r["party"], float(r["polls"]), float(r["result"])) for r in csv.DictReader(f)]
+T5 = sqrt(3 / 5)        # κλίμακα ώστε η t με 5 β.ε. να έχει διασπορά 1
 
 
-def error_scale(rows):
-    return float(np.sqrt(np.mean([((r - p) / shape(p)) ** 2 for _, _, p, r in rows])))
+def past_errors(name="past_elections.csv"):
+    with open(ROOT / "data" / name, encoding="utf-8-sig") as f:
+        return [(r["election"], r["party"], float(r["polls"]), float(r["result"]), int(r["days"])) for r in csv.DictReader(f)]
 
 
-def coverage(rows):
+def final_sd(v, fit):
+    """Τυπικό λάθος τελικών δημοσκοπήσεων για κόμμα με ποσοστό v: a * (v/10)^b."""
+    return fit[0] * (np.maximum(v, 0.01) / 10) ** fit[1]
+
+
+def drift_sd(v, days, cfg):
+    """Πόσο αλλάζει ένα ποσοστό μέχρι τις κάλπες."""
+    table = cfg["drift_per_month"]
+    return cfg["drift_multiplier"] * np.interp(np.maximum(0, days) / 30.44, range(len(table)), table) * shape(v)
+
+
+def total_sd(v, days, fit, cfg):
+    return np.sqrt(final_sd(v, fit) ** 2 + drift_sd(v, days, cfg) ** 2)
+
+
+def fit_errors(rows):
+    """Μέγιστη πιθανοφάνεια με t5, για να μην τα καθορίζει όλα μία εκλογή (ΣΥΡΙΖΑ, Μάιος 2023)."""
+    p = np.array([r[2] for r in rows])
+    e = np.array([r[3] for r in rows]) - p
+    a, b = np.meshgrid(np.arange(0.5, 4, 0.05), np.arange(0, 1.51, 0.05), indexing="ij")
+    s = a[..., None] * (p / 10) ** b[..., None] * T5
+    ll = (-np.log(s) - 3 * np.log1p((e / s) ** 2 / 5)).sum(-1)
+    i = np.unravel_index(ll.argmax(), ll.shape)
+    return round(float(a[i]), 2), round(float(b[i]), 2)
+
+
+def coverage(rows, targets, cfg=None):
     """Πόσα αποτελέσματα πέφτουν στο εύρος 80%, όταν κάθε εκλογή λείπει από τη βαθμονόμηση."""
-    t = np.random.default_rng(1).standard_t(5, 400_000) / sqrt(5 / 3)
-    q = np.quantile(np.abs(t), 0.8)
-    hits = [abs(r - p) <= q * error_scale([x for x in rows if x[0] != e]) * shape(p) for e, _, p, r in rows]
+    q = np.quantile(np.abs(np.random.default_rng(1).standard_t(5, 400_000)) * T5, 0.8)
+    hits = []
+    for e in dict.fromkeys(r[0] for r in targets):
+        fit = fit_errors([r for r in rows if r[0] != e])
+        for _, _, p, r, days in (x for x in targets if x[0] == e):
+            sd = total_sd(p, days, fit, cfg) if cfg else final_sd(p, fit)
+            hits.append(abs(r - p) <= q * sd)
     return round(100 * float(np.mean(hits))), len(hits)
-
-
-def scale_at(base, days, drift):
-    months = max(0, days) / 30.44
-    return sqrt(base ** 2 + float(np.interp(months, range(len(drift)), drift)) ** 2)
 
 
 # ---------- Προσομοίωση ----------
@@ -122,19 +146,20 @@ def seats(x, threshold):
     return s
 
 
-def simulate(avg, scale, threshold, n, corr, seed=7):
+def simulate(avg, sd, threshold, n, corr, seed=7):
+    """sd: συνάρτηση που δίνει το τυπικό λάθος για κάθε ποσοστό."""
     r = np.random.default_rng(seed)
     m = np.append(avg, max(0, 100 - avg.sum()))
     z = r.standard_normal((n, 13))
     z[:, PASOK] = corr * z[:, ELAS] + sqrt(1 - corr ** 2) * z[:, PASOK]
     tail = np.sqrt(3 / r.chisquare(5, (n, 1)))       # κοινές «παχιές ουρές», t με 5 β.ε.
-    x = np.where(m > 0, np.clip(m + z * tail * scale * shape(np.clip(m, 0, 99.9)), 0.05, None), 0)
+    x = np.where(m > 0, np.clip(m + z * tail * sd(m), 0.05, None), 0)
     x = (x / x.sum(1, keepdims=True) * 100)[:, :12]
     return x, seats(x, threshold)
 
 
-def summary(avg, scale, threshold, n, corr):
-    x, s = simulate(avg, scale, threshold, n, corr)
+def summary(avg, sd, threshold, n, corr):
+    x, s = simulate(avg, sd, threshold, n, corr)
     pct = lambda c: round(float(np.mean(c)) * 100, 1)
     maj = lambda *i: pct(s[:, list(i)].sum(1) >= 151)
     order = np.argsort(-x, 1)

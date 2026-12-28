@@ -83,5 +83,13 @@ class Seats(unittest.TestCase):
         self.assertLess(s[0], 115)
 
 
+class Errors(unittest.TestCase):
+    def test_bigger_and_further_means_less_certain(self):
+        cfg = dict(drift_per_month=[0, 2, 3], drift_multiplier=2)
+        fit = model.fit_errors(model.past_errors())
+        self.assertGreater(model.final_sd(28, fit), model.final_sd(5, fit))
+        self.assertGreater(model.total_sd(28, 60, fit, cfg), model.total_sd(28, 0, fit, cfg))
+
+
 if __name__ == "__main__":
     unittest.main()
