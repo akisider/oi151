@@ -132,6 +132,24 @@ def coverage(rows, targets, cfg=None):
     return round(100 * float(np.mean(hits))), len(hits)
 
 
+def by_month(rows, early, cfg):
+    """[μήνες πριν, % αποτελεσμάτων στο εύρος 80%, πλήθος, εκλογές] για κάθε απόσταση από τις κάλπες."""
+    out = []
+    for m in range(1, 7):
+        part = [r for r in early if round(r[4] / 30.44) == m]
+        if part:
+            c, n = coverage(rows, part, cfg)
+            out.append([m, c, n, len({r[0] for r in part})])
+    return out
+
+
+def period_factors(rows, early, fit, cfg, rough="Μάι 2012"):
+    """Πόσο στενότερο ή φαρδύτερο εύρος χρειάστηκε σε ήρεμες εκλογές και στην ταραγμένη του 2012."""
+    data = [(r[0], (r[3] - r[2]) / total_sd(r[2], r[4], fit, cfg)) for r in rows + early]
+    rms = lambda keep: float(np.sqrt(np.mean([z * z for e, z in data if keep(e)])))
+    return dict(c=round(rms(lambda e: e != rough), 2), m=1.0, r=round(rms(lambda e: e == rough), 2))
+
+
 # ---------- Προσομοίωση ----------
 def seats(x, threshold):
     """Νόμος 4654/2020: μπόνους 20 έδρες στο 25%, +1 ανά μισή μονάδα, έως 50 στο 40%."""

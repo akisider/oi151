@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys
 import tempfile
 import unittest
@@ -91,6 +92,14 @@ class Errors(unittest.TestCase):
         fit = model.fit_errors(model.past_errors())
         self.assertGreater(model.final_sd(28, fit), model.final_sd(5, fit))
         self.assertGreater(model.total_sd(28, 60, fit, cfg), model.total_sd(28, 0, fit, cfg))
+
+    def test_periods_and_months(self):
+        cfg = json.loads((data.ROOT / "config.json").read_text(encoding="utf-8"))
+        rows, early = model.past_errors(), model.past_errors("early_polls.csv")
+        q = model.period_factors(rows, early, model.fit_errors(rows), cfg)
+        self.assertLess(q["c"], q["m"])
+        self.assertLess(q["m"], q["r"])
+        self.assertEqual([m[0] for m in model.by_month(rows, early, cfg)], [1, 2, 3, 4, 5, 6])
 
 
 class Coalitions(unittest.TestCase):

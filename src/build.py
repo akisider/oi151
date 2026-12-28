@@ -48,17 +48,18 @@ def main():
     share = w / w.sum() * 100
 
     rows = model.past_errors()
-    early = model.past_errors("two_months_before.csv")
+    early = model.past_errors("early_polls.csv")
     fit = model.fit_errors(rows)
     final = lambda v: model.final_sd(v, fit)
+    periods = model.period_factors(rows, early, fit, cfg)     # c ήρεμη, m μέση, r ταραγμένη
     n, corr = cfg["simulations"], cfg["elas_pasok_correlation"]
     dates = [dict(id="now", label="σήμερα", days=0, date="now")]
     for i, e in enumerate(cfg["elections"]):
         d = dt.date.fromisoformat(e["date"])
         if d >= a.today:
             dates.append(dict(id=f"e{i}", label=e["label"], days=(d - last).days, date=e["date"]))
-    sc = {f"{d['id']}{t}": model.summary(avg, lambda v, days=d["days"]: model.total_sd(v, days, fit, cfg), t, n, corr, full=True)
-          for d in dates for t in (3, 5)}
+    sc = {f"{d['id']}{t}{q}": model.summary(avg, lambda v, days=d["days"], k=k: k * model.total_sd(v, days, fit, cfg), t, n, corr, full=True)
+          for d in dates for t in (3, 5) for q, k in periods.items()}
 
     # Ιστορικό: σταθεροί μήνες έως 5/2026, μετά το τέλος κάθε μήνα και η τελευταία μέτρηση
     history = []
@@ -77,13 +78,12 @@ def main():
         h.append([k, s["maj"], s["ndpas"]])
 
     if a.log:
-        log.write([log.row(a.today, d["date"], cfg["model_version"], last, len(polls), sc[d["id"] + "3"]) for d in dates])
+        log.write([log.row(a.today, d["date"], cfg["model_version"], last, len(polls), sc[d["id"] + "3m"]) for d in dates])
     target = dates[min(1, len(dates) - 1)]
     diary = [[r["date"], float(r["maj"]), float(r["ndpas"]), r["model"]] for r in log.read() if r["election"] == target["date"]]
 
     simple, ours, tested = model.check(P, hl)
     cov, ncov = model.coverage(rows, rows)
-    cov2, ncov2 = model.coverage(rows, early, cfg)
     shown = sorted((i for i in range(len(polls)) if share[i] >= 1), key=lambda i: -share[i])
     r1 = lambda v: None if v is None else round(v, 1)
     out = dict(
@@ -91,7 +91,7 @@ def main():
         p=[[polls[i]["firm"], polls[i]["end"].strftime("%d/%m"), round(float(share[i]))] + [r1(polls[i]["votes"][k]) for k in PARTIES] for i in shown],
         now=[round(float(v), 1) for v in avg], diary=diary, target=target["label"],
         hs=[[f, int((P.firm == f).sum())] + [round(float(v), 1) for v in house[f][:6]] for f in house],
-        bt=[[e, round(p, 1), r] for e, party, p, r, _ in rows if party == "ΝΔ"], cov=cov, ncov=ncov, cov2=cov2, ncov2=ncov2,
+        bt=[[e, round(p, 1), r] for e, party, p, r, _ in rows if party == "ΝΔ"], cov=cov, ncov=ncov, months=model.by_month(rows, early, cfg),
         test=None if ours is None else [round(simple, 2), round(ours, 2), tested], total=len(polls))
     blob = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
@@ -101,7 +101,7 @@ def main():
     (ROOT / "public" / "index.html").write_text(page.replace("/*DATA*/null", blob), encoding="utf-8")
 
     key = dates[1]["id"] if len(dates) > 1 else "now"
-    s = sc[key + "3"]
+    s = sc[key + "3m"]
     print(f"{len(polls)} δημοσκοπήσεις έως {last}. ΝΔ {avg[0]:.1f}%, αυτοδυναμία {s['maj']}%, ΝΔ+ΠΑΣΟΚ {s['ndpas']}%")
     report = []
     if problems:
