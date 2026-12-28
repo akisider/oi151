@@ -111,9 +111,19 @@ class Coalitions(unittest.TestCase):
             total = s[:, ids].sum(1)
             p = (total >= 151).mean()
             m = sum(1 << i for i in ids)
-            self.assertEqual(mid[m], int(np.median(total)))
+            got = 300 - int(mid[(4095 ^ m) >> 1]) if m & 1 else int(mid[m >> 1])
+            self.assertAlmostEqual(got, np.median(total), delta=0.51)
             self.assertAlmostEqual(prob[m], 0 if p < 0.01 else 101 if p > 0.99 else 100 * p, delta=0.51)
-        self.assertEqual((prob[0], prob[4095], mid[4095]), (0, 101, 300))
+        self.assertEqual((prob[0], prob[4095], mid[0]), (0, 101, 0))
+
+
+class Rally(unittest.TestCase):
+    def test_total_stays_the_same(self):
+        avg = np.array([28.5, 16.1, 13.2, 6.8, 6.6, 5.5, 4.3, 4.1, 3.8, 3.0, 1.7, 1.3])
+        others = 100 - avg.sum()
+        new = model.rally(avg, 3)
+        self.assertAlmostEqual(new[0], 31.5)
+        self.assertAlmostEqual(new.sum() + others * (100 - 31.5) / (100 - 28.5), 100)
 
 
 class Log(unittest.TestCase):

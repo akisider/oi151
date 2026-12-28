@@ -143,6 +143,18 @@ def by_month(rows, early, cfg):
     return out
 
 
+def governing(early, parties, months=2):
+    """[εκλογές, κόμμα που κυβερνούσε, μετρήσεις τόσους μήνες πριν, αποτέλεσμα]."""
+    return [[e, p, round(q, 1), r] for e, p, q, r, d in early if parties.get(e) == p and round(d / 30.44) == months]
+
+
+def rally(avg, points):
+    """Προσθέτει μονάδες στη ΝΔ και τις αφαιρεί αναλογικά από όλους τους άλλους."""
+    out = avg * (100 - avg[ND] - points) / (100 - avg[ND])
+    out[ND] = avg[ND] + points
+    return out
+
+
 def period_factors(rows, early, fit, cfg, rough="Μάι 2012"):
     """Πόσο στενότερο ή φαρδύτερο εύρος χρειάστηκε σε ήρεμες εκλογές και στην ταραγμένη του 2012."""
     data = [(r[0], (r[3] - r[2]) / total_sd(r[2], r[4], fit, cfg)) for r in rows + early]
@@ -177,20 +189,21 @@ def simulate(avg, sd, threshold, n, corr, seed=7):
     return x, seats(x, threshold)
 
 
-def coalitions(s, sample=20000):
+def coalitions(s, sample=20001):
     """Για κάθε συνδυασμό κομμάτων (4096, ένα bit ανά κόμμα): πιθανότητα για 151 έδρες και μεσαίο άθροισμα.
 
-    Η πιθανότητα γράφεται ως ακέραιος: 0 σημαίνει <1%, 101 σημαίνει >99%.
+    Η πιθανότητα γράφεται ως ακέραιος: 0 σημαίνει <1%, 101 σημαίνει >99%. Το μεσαίο άθροισμα δίνεται μόνο για
+    συνδυασμούς χωρίς το πρώτο κόμμα. Για τους υπόλοιπους είναι 300 μείον το άθροισμα όσων λείπουν.
     """
     half = lambda cols: np.stack([s[:, [c for b, c in enumerate(cols) if m >> b & 1]].sum(1) for m in range(64)]).astype(np.int16)
     low, high = half(range(6)), half(range(6, 12))
-    prob, mid = np.zeros(4096, np.uint8), np.zeros(4096, np.uint16)
+    prob, mid = np.zeros(4096, np.uint8), np.zeros(4096)
     for j in range(64):
         total = low + high[j]
         p = (total >= 151).mean(1)
         prob[j * 64:j * 64 + 64] = np.where(p < 0.01, 0, np.where(p > 0.99, 101, np.clip(np.round(p * 100), 1, 99)))
         mid[j * 64:j * 64 + 64] = np.median(total[:, :sample], axis=1)
-    return prob, mid
+    return prob, np.minimum(mid[::2], 255).astype(np.uint8)
 
 
 def summary(avg, sd, threshold, n, corr, full=False):
@@ -206,7 +219,7 @@ def summary(avg, sd, threshold, n, corr, full=False):
     more = {}
     if full:
         prob, mid = coalitions(s)
-        more = dict(cp=base64.b64encode(prob.tobytes()).decode(), cm=base64.b64encode(mid.astype("<u2").tobytes()).decode())
+        more = dict(cp=base64.b64encode(prob.tobytes()).decode(), cm=base64.b64encode(mid.tobytes()).decode())
     return dict(more, maj=maj(ND), first=pct(order[:, 0] == ND), second=pct(order[:, 1] == ELAS), psecond=pct(order[:, 1] == PASOK),
                 ndpas=maj(ND, PASOK), ndright=maj(ND, EL, FL), left=maj(ELAS, PASOK, KKE, PE, M25), ep=maj(ELAS, PASOK),
                 b25=pct(x[:, ND] < 25), hist=[round(float(v), 2) for v in hist],

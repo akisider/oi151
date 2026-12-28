@@ -20,7 +20,7 @@ a{color:inherit;text-underline-offset:3px}.scroll{overflow-x:auto}svg{display:bl
 .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}.top b{font-size:19px}
 .ctl{display:flex;flex-wrap:wrap;gap:14px 28px;margin:20px 0 0}fieldset{border:0;padding:0;margin:0}legend{font-size:14px;color:var(--mut);padding:0;margin-bottom:6px}
 .seg{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:15px;cursor:pointer}.seg label+label{border-left:1px solid var(--ink)}
-.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.seg label:has(:checked){background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:-3px}
+fieldset:disabled{opacity:.45}.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.seg label:has(:checked){background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:-3px}
 </style>
 <header class="band"><div class="in">
 <div class="top"><b>Οι 151</b><span class="m"><span id="up"></span></span></div>
@@ -32,8 +32,9 @@ a{color:inherit;text-underline-offset:3px}.scroll{overflow-x:auto}svg{display:bl
 <fieldset><legend>Αν οι κάλπες στηθούν</legend><div class="seg" id="dd"></div></fieldset>
 <fieldset><legend>Όριο εισόδου στη Βουλή</legend><div class="seg"><label><input type="radio" name="t" id="t1" value="3" checked>3% (ισχύει)</label><label><input type="radio" name="t" id="t2" value="5">5% (σενάριο)</label></div></fieldset>
 <fieldset><legend>Προεκλογική περίοδος</legend><div class="seg"><label><input type="radio" name="q" id="q1" value="c">ήρεμη</label><label><input type="radio" name="q" id="q2" value="m" checked>μέση</label><label><input type="radio" name="q" id="q3" value="r">ταραγμένη</label></div></fieldset>
+<fieldset id="gf"><legend>Συσπείρωση κυβέρνησης</legend><div class="seg"><label><input type="radio" name="r" id="r1" value="0" checked>καμία</label><label><input type="radio" name="r" id="r2" value="1">μισή</label><label><input type="radio" name="r" id="r3" value="2">όπως παλιά</label></div></fieldset>
 </div>
-<p class="m" id="qt" style="margin:14px 0 0"></p></div></header>
+<p class="m" id="qt" style="margin:14px 0 0"></p><p class="m" id="rt" style="margin:6px 0 0"></p></div></header>
 
 <style>.r{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}.r b{font-size:24px;line-height:1.1;text-align:right;font-weight:700}.r i{grid-column:1/-1;height:8px;background:var(--line);display:block}.r i u{display:block;height:100%;background:var(--bar)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}</style>
 <section class="band pan"><div class="in"><h2>Πιθανότητες ανά σενάριο</h2>
@@ -66,6 +67,10 @@ a{color:inherit;text-underline-offset:3px}.scroll{overflow-x:auto}svg{display:bl
 <p>Ο μέσος όρος των τελευταίων μετρήσεων σε εννέα αναμετρήσεις, απέναντι στο αποτέλεσμα. Τα λάθη πάνε και προς τις δύο κατευθύνσεις, γι' αυτό το μοντέλο δεν διορθώνει υπέρ ή κατά κανενός.</p>
 <div class="key"><span>Δημοσκοπήσεις</span><span>Κάλπη</span></div><div id="bt"></div><p class="m" id="cov" style="margin-top:14px"></p>
 <style>.cv{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.cv b{text-align:right}.cv i{position:relative;height:10px;background:var(--line);display:block}.cv u{display:block;height:100%;background:var(--bar)}.cv s{position:absolute;left:80%;top:-5px;width:3px;height:20px;background:var(--hot)}</style>
+<h2 style="margin-top:44px">Ανεβαίνει το κόμμα που κυβερνά;</h2>
+<p>Οι μετρήσεις δύο μήνες πριν από πέντε εθνικές εκλογές, απέναντι στο αποτέλεσμα του κόμματος που είχε βγει πρώτο στις προηγούμενες εκλογές και ήταν στην κυβέρνηση. Ανέβηκε και στις πέντε. Από εδώ βγαίνει η επιλογή «όπως παλιά» στην κορυφή.</p>
+<div class="key"><span>Δύο μήνες πριν</span><span>Κάλπη</span></div><div id="gv"></div>
+<p class="m" style="margin-top:14px">Δεν είναι κανόνας. Πέντε παραδείγματα είναι λίγα, και στις ευρωεκλογές του 2024 η ΝΔ έπεσε. Τον Μάιο του 2012 η ΝΔ στήριζε και εκείνη την κυβέρνηση, και έπεσε πολύ. Σε σχέση με τις τελικές μετρήσεις, το πρώτο κόμμα της κυβέρνησης βγήκε άλλοτε πιο πάνω και άλλοτε πιο κάτω.</p>
 <h2 style="margin-top:44px">Πόσο να εμπιστευτείς το εύρος</h2>
 <p>Βάλαμε το μοντέλο να προβλέψει έξι παλιές εκλογές με τις μετρήσεις που υπήρχαν έναν έως έξι μήνες πριν. Το εύρος 80% πρέπει να πιάνει περίπου 80 στα 100 αποτελέσματα: είναι η πορτοκαλί γραμμή.</p>
 <div id="cv"></div><p class="m" style="margin-top:14px">Ο μέσος όρος κρύβει διαφορές: τον Μάιο του 2012 το εύρος ήταν πολύ στενό, στις υπόλοιπες εκλογές πιο φαρδύ από όσο χρειαζόταν. Πέρα από τους έξι μήνες δεν υπάρχει έλεγχος.</p></div></section>
@@ -97,14 +102,14 @@ const pc=v=>v<1?'<1%':v>99?'>99%':Math.round(v)+'%',g=v=>v.toFixed(1).replace('.
 $('up').textContent=`Δοκιμαστική έκδοση. Δημοσκοπήσεις έως ${D.updated}`;
 $('dd').innerHTML=D.dates.map((d,i)=>`<label><input type="radio" name="d" id="d${i}" value="${esc(d.id)}"${i==Math.min(1,D.dates.length-1)?' checked':''}>${esc(d.label)}</label>`).join('');
 const MO=['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
-const cur=()=>D.sc[q('d')+q('t')+q('q')];
+const cur=()=>D.sc[q('d')+q('t')+q('q')+(q('d')=='now'?0:q('r'))];
 const dec=(b,T)=>new T(Uint8Array.from(atob(b),c=>c.charCodeAt()).buffer);
-for(const s of Object.values(D.sc)){s.cp=dec(s.cp,Uint8Array);s.cm=dec(s.cm,Uint16Array)}
+for(const s of Object.values(D.sc)){s.cp=dec(s.cp,Uint8Array);s.cm=dec(s.cm,Uint8Array)}
 const top2=()=>new Set(K.map((k,i)=>[D.now[i],k]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(a=>a[1]));
 const fromHash=()=>{const m=location.hash.match(/^#k-([A-Za-z0-9-]+)$/);if(!m)return null;const a=m[1].toUpperCase().split('-').filter(k=>K.includes(k));return a.length?new Set(a):null};
 let pick=fromHash()||top2();
 $('ch').innerHTML=K.map(k=>`<button type="button" data-k="${k}">${NM[k]}<span></span></button>`).join('');
-function gov(){const s=cur(),m=K.reduce((a,k,i)=>a|(pick.has(k)?1<<i:0),0),p=s.cp[m],n=s.cm[m];
+function gov(){const s=cur(),m=K.reduce((a,k,i)=>a|(pick.has(k)?1<<i:0),0),p=s.cp[m],n=m&1?300-s.cm[(4095^m)>>1]:s.cm[m>>1];
  document.querySelectorAll('#ch button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',pick.has(k));b.lastChild.textContent=s.part[k].s[1]});
  $('gb').style.width=n/3+'%';$('gs').disabled=!pick.size;
  if(!pick.size){$('gp').textContent='–';$('gt').textContent='Διάλεξε τουλάχιστον ένα κόμμα.';return}
@@ -117,7 +122,7 @@ $('gs').onclick=async()=>{setHash();const text=`${$('gt').textContent.split(':')
  try{if(navigator.share)await navigator.share({title:'Οι 151',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('gs').textContent='Αντιγράφηκε';setTimeout(()=>$('gs').textContent='Στείλε τον συνδυασμό',2000)}}catch(e){if(e.name!='AbortError')$('gt').textContent='Δεν έγινε αντιγραφή. Αντίγραψε τη διεύθυνση από τον browser.'}};
 addEventListener('hashchange',()=>{const h=fromHash();if(h){pick=h;gov()}});
 function diary(){const d=D.diary,f=s=>s.split('-').reverse().map(Number).slice(0,2).join('/');
- $('dt').textContent=d.length?`Για κάλπες στις ${D.target}, όριο 3%, μέση προεκλογική περίοδο. Ξεκίνησε στις ${f(d[0][0])}/${d[0][0].slice(0,4)}${d.length<3?' και το διάγραμμα θα εμφανιστεί μόλις μαζευτούν τρεις μέρες.':'.'}`:'Ξεκινά με την επόμενη αυτόματη ενημέρωση.';
+ $('dt').textContent=d.length?`Για κάλπες στις ${D.target}, όριο 3%, μέση προεκλογική περίοδο, χωρίς συσπείρωση. Ξεκίνησε στις ${f(d[0][0])}/${d[0][0].slice(0,4)}${d.length<3?' και το διάγραμμα θα εμφανιστεί μόλις μαζευτούν τρεις μέρες.':'.'}`:'Ξεκινά με την επόμενη αυτόματη ενημέρωση.';
  if(d.length<3)return;const v=$('ds');v.removeAttribute('hidden');const W=v.clientWidth,b=212,l=38,r=W-12,t0=Date.parse(d[0][0]),t1=Date.parse(d[d.length-1][0]),x=s=>l+(Date.parse(s)-t0)/(t1-t0)*(r-l),y=q=>b-q/100*(b-14);let o='';
  [0,25,50,75,100].forEach(q=>o+=`<path d="M${l} ${y(q)}H${r}" style="stroke:${css('line')}"/><text x="${l-6}" y="${y(q)+4}" text-anchor="end">${q}%</text>`);
  d.forEach((e,i)=>{if(i&&e[3]!=d[i-1][3])o+=`<path d="M${x(e[0])} 14V${b}" style="stroke:${css('mut')};stroke-dasharray:6 4"/><text x="${x(e[0])+(x(e[0])>W/2?-5:5)}" y="26" text-anchor="${x(e[0])>W/2?'end':'start'}">αλλαγή μοντέλου</text>`});
@@ -136,7 +141,8 @@ function hist(){const W=$('hs').clientWidth,H=300,t=0,b=H-26,l=38,r=W-12,ix=m=>(
  o+=ln(2,'bar')+ln(1,'hot');const T=(m,v,s,a)=>`<text x="${x(m)}" y="${y(v)}" text-anchor="${a||'start'}" style="fill:${css('ink')};font-weight:700">${s}</text>`;
  o+=T('2403',38,'ΝΔ αυτοδύναμη')+T('2310',84,'ΝΔ + ΠΑΣΟΚ ≥151')+`<path id="cu" style="stroke:${css('ink')}"/>`;$('hs').innerHTML=o;{const f=D.h[0],e=D.h[D.h.length-1];$('hs').setAttribute('aria-label',`ΝΔ αυτοδύναμη: ${pc(f[1])} στην αρχή, ${pc(e[1])} τώρα. ΝΔ και ΠΑΣΟΚ μαζί 151 έδρες: ${pc(f[2])} στην αρχή, ${pc(e[2])} τώρα.`)}
  $('hs').onpointermove=$('hs').onpointerdown=e=>{const p=e.clientX-$('hs').getBoundingClientRect().left,d=D.h.reduce((a,c)=>Math.abs(x(c[0])-p)<Math.abs(x(a[0])-p)?c:a);$('cu').setAttribute('d',`M${x(d[0])} 14V${b}`);$('hr').textContent=`${MO[+d[0].slice(2)-1]} 20${d[0].slice(0,2)}: ΝΔ αυτοδύναμη ${pc(d[1])}, ΝΔ + ΠΑΣΟΚ ${pc(d[2])}`}}
-function all(){const s=cur(),n=s.part.ND;
+function all(){const s=cur(),n=s.part.ND,now=q('d')=='now',ra=D.rally[q('r')];$('gf').disabled=now;
+ $('rt').textContent=now?'Συσπείρωση: δεν εφαρμόζεται αν οι κάλπες στηθούν σήμερα.':+q('r')?`Συσπείρωση: η ΝΔ παίρνει ${g(ra)} μονάδες πάνω από τις μετρήσεις, αναλογικά από όλους τους άλλους. Είναι σενάριο, όχι πρόβλεψη.`:'Συσπείρωση: καμία. Μετράνε μόνο οι δημοσκοπήσεις.';
  $('qt').textContent={c:'Ήρεμη: όσο λάθος είχαν οι δημοσκοπήσεις σε οκτώ από τις εννέα εκλογές που ελέγξαμε.',m:'Μέση: ο συνδυασμός όλων των εκλογών από το 2009. Αυτή γράφεται και στο ημερολόγιο.',r:'Ταραγμένη: όπως τον Μάιο του 2012, όταν όλα άλλαξαν μέσα σε λίγες εβδομάδες.'}[q('q')];
  $('h').textContent='Αυτοδυναμία της ΝΔ: '+(s.maj<1?'κάτω από 1':'περίπου '+Math.round(s.maj))+' στις 100';
  $('sub').textContent=`Στις 80 από τις 100 προσομοιώσεις η ΝΔ παίρνει ${n.s[0]} έως ${n.s[2]} έδρες. Η Βουλή έχει συνήθως ${s.n[0]} έως ${s.n[2]} κόμματα.`;
@@ -145,6 +151,7 @@ function all(){const s=cur(),n=s.part.ND;
 const z=v=>(v-15)/30*100;
 $('bt').innerHTML=D.bt.map(([e,p,r])=>`<div class="b"><span>${e}</span><div class="dm" role="img" aria-label="Δημοσκοπήσεις ${g(p)}%, κάλπη ${g(r)}%"><i style="left:${z(Math.min(p,r))}%;width:${Math.abs(p-r)/30*100}%"></i><u style="left:${z(p)}%"></u><s style="left:${z(r)}%"></s></div><b>${r>p?'+':'−'}${g(Math.abs(r-p))}</b></div>`).join('');
 if(D.test)$('tst').innerHTML=`<b>${D.test[1]<D.test[0]?'Αν βοηθάει.':'Αυτή τη στιγμή δεν βοηθάει.'}</b> Το μοντέλο μάντεψε τις ${D.test[2]} πιο πρόσφατες μετρήσεις με όσα ήταν ήδη γνωστά. Το τυπικό λάθος ήταν ${D.test[1].toFixed(2).replace('.',',')} μονάδες, έναντι ${D.test[0].toFixed(2).replace('.',',')} του απλού μέσου όρου. Αυτό αφορά τις δημοσκοπήσεις, όχι απαραίτητα την κάλπη.`;
+{const z2=v=>v/45*100;$('gv').innerHTML=D.gov.map(([e,k,p,r])=>`<div class="b"><span>${e}<br><small class="m">${k}</small></span><div class="dm" role="img" aria-label="Δύο μήνες πριν ${g(p)}%, κάλπη ${g(r)}%"><i style="left:${z2(Math.min(p,r))}%;width:${z2(Math.abs(p-r))}%"></i><u style="left:${z2(p)}%"></u><s style="left:${z2(r)}%"></s></div><b>${r>p?'+':'−'}${g(Math.abs(r-p))}</b></div>`).join('')}
 $('cv').innerHTML=D.months.map(([m,c,n])=>`<div class="cv"><span>${m==1?'1 μήνα':m+' μήνες'} πριν</span><i role="img" aria-label="Έπιασε ${c}% από ${n} αποτελέσματα"><u style="width:${c}%"></u><s></s></i><b>${c}%</b></div>`).join('');
 $('cov').textContent=`Έλεγχος: προβλέποντας κάθε αναμέτρηση μόνο με τα λάθη των υπόλοιπων, το εύρος 80% έπιασε το ${D.cov}% από τα ${D.ncov} αποτελέσματα κομμάτων.`;
 $('tb').innerHTML='<thead><tr><th class="name">Εταιρεία</th><th>Βάρος</th>'+K.map(k=>`<th>${NM[k]}</th>`).join('')+'</tr></thead><tbody>'+D.p.map(r=>`<tr><td class="name">${esc(r[0])}<br><span class="m">έως ${r[1]}</span></td><td>${r[2]}%</td>${r.slice(3).map(v=>`<td>${v==null?'–':g(v)}</td>`).join('')}</tr>`).join('')+'</tbody><tfoot><tr><td class="name">Μέσος όρος</td><td></td>'+D.now.map(v=>`<td>${g(v)}</td>`).join('')+'</tr></tfoot>';
