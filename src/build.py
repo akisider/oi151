@@ -35,7 +35,7 @@ def main():
     manual, _ = data.load(ROOT / "data" / "polls.csv", a.today, strict=True)
     wiki, bad = data.load(ROOT / "data" / "wikipedia.csv", a.today, strict=False)
     problems += bad
-    polls, added, differences = data.merge(manual, wiki)
+    polls, added, differences = data.merge(manual, wiki, data.load_checked(ROOT / "data" / "checked.csv"))
     since = dt.date.fromisoformat(cfg["first_poll_date"])
     polls = [p for p in polls if p["end"] >= since]
 
@@ -98,6 +98,7 @@ def main():
         report += ["## Προβλήματα", *[f"- {x}" for x in problems], ""]
     if differences:
         report += ["## Διαφορές από τη Wikipedia", *[f"- {x}" for x in differences], ""]
+    added = [p for p in added if (a.today - p["end"]).days <= 14]     # οι παλιές δεν χρειάζονται ειδοποίηση
     if added:
         report += ["## Ήρθαν μόνο από τη Wikipedia", *[f"- {p['firm']}, έως {p['end']}" for p in added], ""]
     (ROOT / "report.md").write_text("\n".join(report), encoding="utf-8")

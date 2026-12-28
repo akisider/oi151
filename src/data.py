@@ -79,7 +79,15 @@ def same_poll(a, b):
     return days <= 1 or (days <= 5 and close)
 
 
-def merge(manual, wiki):
+def load_checked(path):
+    """Διαφορές που έχουν ελεγχθεί. Αν αλλάξει το νούμερο της Wikipedia, εμφανίζονται ξανά."""
+    if not path.exists():
+        return set()
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return {(r["firm"].strip().casefold(), r["end"].strip(), r["party"].strip(), f"{number(r['wikipedia']):.1f}") for r in csv.DictReader(f)}
+
+
+def merge(manual, wiki, checked=frozenset()):
     """Το χειροκίνητο αρχείο υπερισχύει. Επιστρέφει (όλες, νέες από wiki, διαφορές)."""
     merged, added, differences = list(manual), [], []
     for w in wiki:
@@ -90,7 +98,9 @@ def merge(manual, wiki):
             continue
         for p in PARTIES:
             mine, theirs = match["votes"][p], w["votes"][p]
-            if mine is not None and theirs is not None and abs(mine - theirs) > 0.15:
+            if mine is None or theirs is None or abs(mine - theirs) <= 0.15:
+                continue
+            if (match["firm"].casefold(), match["end"].isoformat(), p, f"{theirs:.1f}") not in checked:
                 differences.append(f"{match['firm']} {match['end']}, {p}: δικό σου {mine:.1f}, Wikipedia {theirs:.1f}")
     merged.sort(key=lambda p: (p["end"], p["firm"]), reverse=True)
     return merged, added, differences

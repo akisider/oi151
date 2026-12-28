@@ -59,6 +59,11 @@ class Data(unittest.TestCase):
         self.assertEqual((len(merged), len(added), len(diff)), (2, 1, 1))
         self.assertEqual([p["votes"]["ND"] for p in merged if p["firm"] == "Pulse"], [28.5])
 
+    def test_checked_difference_is_silent_until_wikipedia_changes(self):
+        ok = {("pulse", "2026-12-16", "ND", "29.5")}
+        self.assertEqual(data.merge([poll()], [poll(nd=29.5)], ok)[2], [])
+        self.assertEqual(len(data.merge([poll()], [poll(nd=30.0)], ok)[2]), 1)
+
     def test_bad_row(self):
         row = dict.fromkeys(data.FIELDS, "5") | dict(firm="X", end="2026-12-01", sample="1000", kind="estimate", ND="285")
         with self.assertRaises(data.BadPoll):
