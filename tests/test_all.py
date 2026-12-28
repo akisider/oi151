@@ -1,5 +1,6 @@
 import datetime as dt
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -7,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import numpy as np
 
 import data
+import log
 import model
 import wikipedia
 
@@ -89,6 +91,33 @@ class Errors(unittest.TestCase):
         fit = model.fit_errors(model.past_errors())
         self.assertGreater(model.final_sd(28, fit), model.final_sd(5, fit))
         self.assertGreater(model.total_sd(28, 60, fit, cfg), model.total_sd(28, 0, fit, cfg))
+
+
+class Coalitions(unittest.TestCase):
+    def test_matches_direct_count(self):
+        avg = np.array([28.5, 16.1, 13.2, 6.8, 6.6, 5.5, 4.3, 4.1, 3.8, 3.0, 1.7, 1.3])
+        _, s = model.simulate(avg, lambda v: 0.12 * np.sqrt(v * 10), 3, 20000, -0.3)
+        prob, mid = model.coalitions(s)
+        for ids in ([0, 2], [0, 3, 8], [1, 2, 4, 5, 9], [0, 11]):
+            total = s[:, ids].sum(1)
+            p = (total >= 151).mean()
+            m = sum(1 << i for i in ids)
+            self.assertEqual(mid[m], int(np.median(total)))
+            self.assertAlmostEqual(prob[m], 0 if p < 0.01 else 101 if p > 0.99 else 100 * p, delta=0.51)
+        self.assertEqual((prob[0], prob[4095], mid[4095]), (0, 101, 300))
+
+
+class Log(unittest.TestCase):
+    def test_same_day_replaces_and_past_stays(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "log.csv"
+            r = lambda day, maj: dict.fromkeys(log.FIELDS, "1") | dict(date=day, maj=maj)
+            log.write([r("2026-12-28", "1")], path)
+            log.write([r("2026-12-29", "2")], path)
+            log.write([r("2026-12-29", "3")], path)
+            self.assertEqual([(x["date"], x["maj"]) for x in log.read(path)], [("2026-12-28", "1"), ("2026-12-29", "3")])
+            with self.assertRaises(RuntimeError):
+                log.write([r("2026-12-28", "9")], path)
 
 
 if __name__ == "__main__":

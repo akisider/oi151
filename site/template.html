@@ -37,29 +37,41 @@ a{color:inherit;text-underline-offset:3px}.scroll{overflow-x:auto}svg{display:bl
 <section class="band pan"><div class="in"><h2>Πιθανότητες ανά σενάριο</h2>
 <p>Οι συνδυασμοί δείχνουν αν τα κόμματα φτάνουν μαζί τις 151 έδρες, μόνο αριθμητικά. Κανένας συνδυασμός δεν είναι συμφωνημένος και η σειρά δεν δείχνει προτίμηση.</p><div class="two" id="sc"></div></div></section>
 
+<style>.ch{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.ch button,.act button{font:500 15px Commissioner,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer}.ch button span{color:var(--mut);font-weight:400;margin-left:6px}.ch [aria-pressed=true]{background:var(--ink);color:var(--bg)}.ch [aria-pressed=true] span{color:inherit}.ch button:focus-visible,.act button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.gv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}.gv b{font-size:clamp(48px,12vw,76px);line-height:1;letter-spacing:-.03em}.gv p{margin:0}.ln{position:relative;height:14px;background:var(--line);margin:34px 0 20px}.ln u{display:block;height:100%;background:var(--bar)}.ln i{position:absolute;left:50.33%;top:-6px;height:26px;width:3px;background:var(--hot)}.ln small{position:absolute;left:50.33%;top:-28px;transform:translateX(-50%);font-size:13px;font-weight:700}.act{display:flex;gap:10px;flex-wrap:wrap}</style>
+<section class="band" id="kyvernisi"><div class="in"><h2>Φτιάξε κυβέρνηση</h2>
+<p>Διάλεξε κόμματα και δες πόσο πιθανό είναι να έχουν μαζί 151 έδρες. Ισχύουν η ημερομηνία και το όριο που έχεις επιλέξει στην κορυφή. Ξεκινά με τα δύο πρώτα κόμματα, όχι με πρόταση.</p>
+<div class="ch" id="ch" role="group" aria-label="Κόμματα"></div>
+<div class="gv" aria-live="polite" aria-atomic="true"><b id="gp"></b><p id="gt"></p></div>
+<div class="ln" aria-hidden="true"><u id="gb"></u><i></i><small>151</small></div>
+<div class="act"><button id="gs" type="button">Στείλε τον συνδυασμό</button><button id="gc" type="button">Καθαρισμός</button></div>
+<p class="m" style="margin-top:16px">Είναι μόνο αριθμητική. Δεν δείχνει αν τα κόμματα θέλουν να συνεργαστούν.</p></div></section>
+
 <style>.pt{display:grid;grid-template-columns:128px minmax(0,1fr) 84px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.pt span:last-child{text-align:right;font-size:14px;color:var(--mut)}.tr{position:relative;height:26px}.tr:before{content:"";position:absolute;inset:12px 0 auto;height:1px;background:var(--line)}.tr i{position:absolute;top:8px;height:10px;background:var(--bar);opacity:.45}.tr u{position:absolute;top:4px;width:4px;height:18px;margin-left:-2px;background:var(--ink)}.pt small{display:block;color:var(--mut);font-size:13px;line-height:1.2}@media(max-width:480px){.pt{grid-template-columns:104px minmax(0,1fr) 62px;gap:9px}}</style>
-<section class="band"><div class="in"><h2>Έδρες ανά κόμμα</h2>
+<section class="band pan"><div class="in"><h2>Έδρες ανά κόμμα</h2>
 <p>Η κάθετη γραμμή είναι η μεσαία εκτίμηση. Η μπάρα καλύπτει τις 80 από τις 100 προσομοιώσεις. Δεξιά, η πιθανότητα εισόδου στη Βουλή.</p><div id="pt"></div></div></section>
 
-<section class="band pan"><div class="in"><h2>Πώς άλλαξαν οι πιθανότητες από το 2023</h2>
+<section class="band"><div class="in"><h2>Πώς άλλαξαν οι πιθανότητες από το 2023</h2>
 <p>Για κάθε μήνα: τι θα έδειχνε το μοντέλο αν οι εκλογές γίνονταν τότε, με όριο 3%.</p>
 <svg id="hs" height="300" role="img"></svg>
 <p class="m" id="hr" aria-live="polite">Πάτησε στο διάγραμμα για να δεις έναν μήνα.</p>
-<p class="m">Έως τον Μάιο του 2026 χρησιμοποιούνται τέσσερις εταιρείες (Metron, Pulse, Alco, GPO), από τον Ιούνιο όλες όσες δημοσιεύουν. Οι αποκλίσεις κάθε εταιρείας έχουν αφαιρεθεί, εκτός από τον Μάιο, που έχει μόνο δύο μετρήσεις με τα νέα κόμματα.</p></div></section>
+<p class="m">Έως τον Μάιο του 2026 χρησιμοποιούνται τέσσερις εταιρείες (Metron, Pulse, Alco, GPO), από τον Ιούνιο όλες όσες δημοσιεύουν. Οι αποκλίσεις κάθε εταιρείας έχουν αφαιρεθεί, εκτός από τον Μάιο, που έχει μόνο δύο μετρήσεις με τα νέα κόμματα.</p>
+<h2 style="margin-top:44px">Ημερολόγιο προβλέψεων</h2>
+<p id="dt"></p><svg id="ds" height="240" role="img" hidden></svg>
+<p class="m">Κάθε μέρα γράφεται τι έλεγε το μοντέλο, και οι παλιές προβλέψεις δεν αλλάζουν. Μετά τις εκλογές θα φανεί πόσο έπεσε έξω. <a href="https://github.com/akisider/oi151/blob/main/data/forecast_log.csv">Όλες οι προβλέψεις</a></p></div></section>
 
-<style>.b{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.b b{text-align:right}.dm{position:relative;height:22px}.dm i{position:absolute;top:9px;height:4px;background:var(--line)}.dm u,.dm s{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%}.dm u{border:3px solid var(--bar);background:var(--bg)}.dm s{background:var(--hot)}.key{display:flex;gap:20px;font-size:14px;color:var(--mut);margin-bottom:10px}.key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:3px solid var(--bar)}.key span+span:before{background:var(--hot);border-color:var(--hot)}</style>
-<section class="band"><div class="in"><h2>Πόσο έπεσαν έξω οι δημοσκοπήσεις για τη ΝΔ</h2>
+<style>.b{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.b b{text-align:right}.dm{position:relative;height:22px}.dm i{position:absolute;top:9px;height:4px;background:var(--line)}.dm u,.dm s{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%}.dm u{border:3px solid var(--bar);background:var(--pan)}.dm s{background:var(--hot)}.key{display:flex;gap:20px;font-size:14px;color:var(--mut);margin-bottom:10px}.key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:3px solid var(--bar)}.key span+span:before{background:var(--hot);border-color:var(--hot)}</style>
+<section class="band pan"><div class="in"><h2>Πόσο έπεσαν έξω οι δημοσκοπήσεις για τη ΝΔ</h2>
 <p>Ο μέσος όρος των τελευταίων μετρήσεων σε εννέα αναμετρήσεις, απέναντι στο αποτέλεσμα. Τα λάθη πάνε και προς τις δύο κατευθύνσεις, γι' αυτό το μοντέλο δεν διορθώνει υπέρ ή κατά κανενός.</p>
 <div class="key"><span>Δημοσκοπήσεις</span><span>Κάλπη</span></div><div id="bt"></div><p class="m" id="cov" style="margin-top:14px"></p></div></section>
 
-<style>table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}thead th{border:0;color:var(--mut);font-weight:500}.name{text-align:left;position:sticky;left:0;background:var(--pan);font-weight:500}tfoot td{font-weight:700;border-top:2px solid var(--ink)}</style>
-<section class="band pan"><div class="in"><h2>Ποια εταιρεία βγάζει ποιον πιο ψηλά</h2>
+<style>table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}thead th{border:0;color:var(--mut);font-weight:500}.name{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:500}tfoot td{font-weight:700;border-top:2px solid var(--ink)}</style>
+<section class="band"><div class="in"><h2>Ποια εταιρεία βγάζει ποιον πιο ψηλά</h2>
 <p>Απόκλιση από τον μέσο όρο όλων των εταιρειών, σε μονάδες, από τον Ιούνιο του 2026. Το μοντέλο την αφαιρεί πριν βγάλει μέσο όρο. Δεν σημαίνει ότι μια εταιρεία κάνει λάθος: ποια έχει δίκιο θα φανεί στην κάλπη.</p>
 <div class="scroll" tabindex="0" aria-label="Πίνακας αποκλίσεων ανά εταιρεία"><table id="hs2"></table></div>
 <p class="m" style="margin:12px 0 44px">Με έντονο χρώμα, αποκλίσεις από 0,8 και πάνω. Οι εταιρείες με λίγες μετρήσεις διορθώνονται λιγότερο.</p>
 <h2>Οι μετρήσεις που μετράνε τώρα</h2><p>Εκτίμηση ψήφου (%), όπως δημοσιεύτηκε. Βάρος είναι πόσο επηρεάζει η καθεμία τον μέσο όρο.</p><div class="scroll" tabindex="0" aria-label="Πίνακας δημοσκοπήσεων"><table id="tb"></table></div></div></section>
 
-<section class="band"><div class="in"><h2>Πώς βγαίνουν οι αριθμοί</h2>
+<section class="band pan"><div class="in"><h2>Πώς βγαίνουν οι αριθμοί</h2>
 <div class="two"><div>
 <p><b>Προσομοίωση.</b> 100.000 πιθανές εκλογές για κάθε επιλογή. Σε καθεμία τα ποσοστά μετακινούνται τυχαία γύρω από τον μέσο όρο και μοιράζονται οι 300 έδρες.</p>
 <p><b>Μέσος όρος.</b> Το βάρος μιας μέτρησης πέφτει στο μισό κάθε 7 μέρες. Μεγαλύτερα δείγματα μετράνε κάπως περισσότερο, και όποια εταιρεία δημοσιεύει συχνά δεν κυριαρχεί. Μετά αφαιρούνται οι σταθερές αποκλίσεις κάθε εταιρείας.</p>
@@ -80,6 +92,31 @@ $('up').textContent=`Δοκιμαστική έκδοση. Δημοσκοπήσε
 $('dd').innerHTML=D.dates.map((d,i)=>`<label><input type="radio" name="d" id="d${i}" value="${esc(d.id)}"${i==Math.min(1,D.dates.length-1)?' checked':''}>${esc(d.label)}</label>`).join('');
 const MO=['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
 const cur=()=>D.sc[q('d')+q('t')];
+const dec=(b,T)=>new T(Uint8Array.from(atob(b),c=>c.charCodeAt()).buffer);
+for(const s of Object.values(D.sc)){s.cp=dec(s.cp,Uint8Array);s.cm=dec(s.cm,Uint16Array)}
+const top2=()=>new Set(K.map((k,i)=>[D.now[i],k]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(a=>a[1]));
+const fromHash=()=>{const m=location.hash.match(/^#k-([A-Za-z0-9-]+)$/);if(!m)return null;const a=m[1].toUpperCase().split('-').filter(k=>K.includes(k));return a.length?new Set(a):null};
+let pick=fromHash()||top2();
+$('ch').innerHTML=K.map(k=>`<button type="button" data-k="${k}">${NM[k]}<span></span></button>`).join('');
+function gov(){const s=cur(),m=K.reduce((a,k,i)=>a|(pick.has(k)?1<<i:0),0),p=s.cp[m],n=s.cm[m];
+ document.querySelectorAll('#ch button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',pick.has(k));b.lastChild.textContent=s.part[k].s[1]});
+ $('gb').style.width=n/3+'%';$('gs').disabled=!pick.size;
+ if(!pick.size){$('gp').textContent='–';$('gt').textContent='Διάλεξε τουλάχιστον ένα κόμμα.';return}
+ $('gp').textContent=p==0?'<1%':p==101?'>99%':p+'%';
+ $('gt').textContent=`${K.filter(k=>pick.has(k)).map(k=>NM[k]).join(' + ')}: ${n} έδρες στη μεσαία εκτίμηση, ${n>=151?n-151+' πάνω από':151-n+' κάτω από'} τις 151.`.replace(', 0 πάνω από τις 151',', ακριβώς η πλειοψηφία')}
+const setHash=()=>history.replaceState(null,'',pick.size?'#k-'+K.filter(k=>pick.has(k)).join('-').toLowerCase():location.pathname+location.search);
+$('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;pick.has(k)?pick.delete(k):pick.add(k);setHash();gov()};
+$('gc').onclick=()=>{pick.clear();setHash();gov()};
+$('gs').onclick=async()=>{setHash();const text=`${$('gt').textContent.split(':')[0]}: ${$('gp').textContent} πιθανότητα για 151 έδρες`;
+ try{if(navigator.share)await navigator.share({title:'Οι 151',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('gs').textContent='Αντιγράφηκε';setTimeout(()=>$('gs').textContent='Στείλε τον συνδυασμό',2000)}}catch(e){if(e.name!='AbortError')$('gt').textContent='Δεν έγινε αντιγραφή. Αντίγραψε τη διεύθυνση από τον browser.'}};
+addEventListener('hashchange',()=>{const h=fromHash();if(h){pick=h;gov()}});
+function diary(){const d=D.diary,f=s=>s.split('-').reverse().map(Number).slice(0,2).join('/');
+ $('dt').textContent=d.length?`Για κάλπες στις ${D.target}, όριο 3%. Ξεκίνησε στις ${f(d[0][0])}/${d[0][0].slice(0,4)}${d.length<3?' και το διάγραμμα θα εμφανιστεί μόλις μαζευτούν τρεις μέρες.':'.'}`:'Ξεκινά με την επόμενη αυτόματη ενημέρωση.';
+ if(d.length<3)return;const v=$('ds');v.removeAttribute('hidden');const W=v.clientWidth,b=212,l=38,r=W-12,t0=Date.parse(d[0][0]),t1=Date.parse(d[d.length-1][0]),x=s=>l+(Date.parse(s)-t0)/(t1-t0)*(r-l),y=q=>b-q/100*(b-14);let o='';
+ [0,25,50,75,100].forEach(q=>o+=`<path d="M${l} ${y(q)}H${r}" style="stroke:${css('line')}"/><text x="${l-6}" y="${y(q)+4}" text-anchor="end">${q}%</text>`);
+ d.forEach((e,i)=>{if(i&&e[3]!=d[i-1][3])o+=`<path d="M${x(e[0])} 14V${b}" style="stroke:${css('mut')};stroke-dasharray:6 4"/><text x="${x(e[0])+(x(e[0])>W/2?-5:5)}" y="26" text-anchor="${x(e[0])>W/2?'end':'start'}">αλλαγή μοντέλου</text>`});
+ [[2,'bar','ΝΔ + ΠΑΣΟΚ ≥151'],[1,'hot','ΝΔ αυτοδύναμη']].forEach(([k,c,n])=>o+=`<path d="M${d.map(e=>x(e[0]).toFixed(1)+' '+y(e[k]).toFixed(1)).join('L')}" style="fill:none;stroke:${css(c)};stroke-width:2.5;stroke-linejoin:round"/><text x="${r}" y="${y(Math.max(...d.slice(-Math.ceil(d.length*.6)).map(e=>e[k])))-9}" text-anchor="end" style="fill:${css('ink')};font-weight:700;stroke:${css('bg')};stroke-width:4;paint-order:stroke">${n} ${pc(d[d.length-1][k])}</text>`);
+ o+=`<text x="${l}" y="234">${f(d[0][0])}</text><text x="${r}" y="234" text-anchor="end">${f(d[d.length-1][0])}</text>`;v.innerHTML=o;v.setAttribute('aria-label',`Από ${f(d[0][0])} έως ${f(d[d.length-1][0])}: ΝΔ αυτοδύναμη ${pc(d[0][1])} σε ${pc(d[d.length-1][1])}, ΝΔ και ΠΑΣΟΚ ${pc(d[0][2])} σε ${pc(d[d.length-1][2])}`)}
 function dist(){const s=cur(),W=$('dist').clientWidth,H=250,b=H-30,lo=60,hi=175,x=v=>(v-lo)/(hi-lo)*W,mx=Math.max(...s.hist),w=x(65)-x(60);let o='';
  s.hist.forEach((v,i)=>{const a=5*i+1;if(a<lo||a>hi-4)return;const h=v/mx*(b-52);if(h>.3)o+=`<rect x="${x(a)+1}" y="${b-h}" width="${w-2}" height="${h}" style="fill:${css(a>=151?'hot':'bar')}"/>`});
  for(let t=60;t<=170;t+=5){const L=t%20==0;o+=`<path d="M${x(t)} ${b}v${L?10:5}" style="stroke:${css('ink')}"/>`;if(L&&t>60)o+=`<text x="${x(t)}" y="${H-4}" text-anchor="middle">${t}</text>`}
@@ -97,7 +134,7 @@ function all(){const s=cur(),n=s.part.ND;
  $('h').textContent='Αυτοδυναμία της ΝΔ: '+(s.maj<1?'κάτω από 1':'περίπου '+Math.round(s.maj))+' στις 100';
  $('sub').textContent=`Στις 80 από τις 100 προσομοιώσεις η ΝΔ παίρνει ${n.s[0]} έως ${n.s[2]} έδρες. Η Βουλή έχει συνήθως ${s.n[0]} έως ${s.n[2]} κόμματα.`;
  $('sc').innerHTML=[['ΝΔ + ΠΑΣΟΚ',s.ndpas],['ΝΔ + Ελληνική Λύση + Φωνή Λογικής',s.ndright],['ΕΛΑΣ + ΠΑΣΟΚ + ΚΚΕ + Πλεύση + ΜέΡΑ25',s.left],['ΕΛΑΣ + ΠΑΣΟΚ',s.ep],['Πρώτο κόμμα η ΝΔ',s.first],['Δεύτερο κόμμα η ΕΛΑΣ',s.second],['Δεύτερο κόμμα το ΠΑΣΟΚ',s.psecond],['ΝΔ κάτω από 25% (χωρίς μπόνους)',s.b25]].map(([a,v])=>`<div class="r"><span>${a}</span><b>${pc(v)}</b><i><u style="width:${v}%"></u></i></div>`).join('');
- $('pt').innerHTML=K.map(k=>{const p=s.part[k],z=v=>v/160*100;return`<div class="pt"><span>${NM[k]}<small>${g(p.v)}%</small></span><div class="tr" role="img" aria-label="${p.s[1]} έδρες, εύρος ${p.s[0]} έως ${p.s[2]}"><i style="left:${z(p.s[0])}%;width:${z(p.s[2]-p.s[0])}%"></i><u style="left:${z(p.s[1])}%"></u></div><span><b style="color:var(--ink);font-size:17px">${p.s[1]}</b><small>μέσα ${pc(p.inn)}</small></span></div>`}).join('');dist()}
+ $('pt').innerHTML=K.map(k=>{const p=s.part[k],z=v=>v/160*100;return`<div class="pt"><span>${NM[k]}<small>${g(p.v)}%</small></span><div class="tr" role="img" aria-label="${p.s[1]} έδρες, εύρος ${p.s[0]} έως ${p.s[2]}"><i style="left:${z(p.s[0])}%;width:${z(p.s[2]-p.s[0])}%"></i><u style="left:${z(p.s[1])}%"></u></div><span><b style="color:var(--ink);font-size:17px">${p.s[1]}</b><small>μέσα ${pc(p.inn)}</small></span></div>`}).join('');dist();gov()}
 const z=v=>(v-15)/30*100;
 $('bt').innerHTML=D.bt.map(([e,p,r])=>`<div class="b"><span>${e}</span><div class="dm" role="img" aria-label="Δημοσκοπήσεις ${g(p)}%, κάλπη ${g(r)}%"><i style="left:${z(Math.min(p,r))}%;width:${Math.abs(p-r)/30*100}%"></i><u style="left:${z(p)}%"></u><s style="left:${z(r)}%"></s></div><b>${r>p?'+':'−'}${g(Math.abs(r-p))}</b></div>`).join('');
 if(D.test)$('tst').innerHTML=`<b>${D.test[1]<D.test[0]?'Αν βοηθάει.':'Αυτή τη στιγμή δεν βοηθάει.'}</b> Το μοντέλο μάντεψε τις ${D.test[2]} πιο πρόσφατες μετρήσεις με όσα ήταν ήδη γνωστά. Το τυπικό λάθος ήταν ${D.test[1].toFixed(2).replace('.',',')} μονάδες, έναντι ${D.test[0].toFixed(2).replace('.',',')} του απλού μέσου όρου. Αυτό αφορά τις δημοσκοπήσεις, όχι απαραίτητα την κάλπη.`;
@@ -105,6 +142,6 @@ $('cov').textContent=`Έλεγχος: προβλέποντας κάθε αναμ
 $('tb').innerHTML='<thead><tr><th class="name">Εταιρεία</th><th>Βάρος</th>'+K.map(k=>`<th>${NM[k]}</th>`).join('')+'</tr></thead><tbody>'+D.p.map(r=>`<tr><td class="name">${esc(r[0])}<br><span class="m">έως ${r[1]}</span></td><td>${r[2]}%</td>${r.slice(3).map(v=>`<td>${v==null?'–':g(v)}</td>`).join('')}</tr>`).join('')+'</tbody><tfoot><tr><td class="name">Μέσος όρος</td><td></td>'+D.now.map(v=>`<td>${g(v)}</td>`).join('')+'</tr></tfoot>';
 const sg=v=>Math.abs(v)<.05?'0':(v>0?'+':'−')+g(Math.abs(v));
 $('hs2').innerHTML='<thead><tr><th class="name">Εταιρεία</th>'+K.slice(0,6).map(k=>`<th>${NM[k]}</th>`).join('')+'<th>Μετρήσεις</th></tr></thead><tbody>'+D.hs.map(r=>`<tr><td class="name">${esc(r[0])}</td>${r.slice(2).map(v=>`<td${Math.abs(v)>=.8?' style="color:var(--hot);font-weight:700"':''}>${sg(v)}</td>`).join('')}<td>${r[1]}</td></tr>`).join('')+'</tbody>';
-document.querySelectorAll('[type=radio]').forEach(e=>e.onchange=all);all();hist();
-const ro=new ResizeObserver(()=>{dist();hist()});ro.observe($('hs'));
+document.querySelectorAll('[type=radio]').forEach(e=>e.onchange=all);all();hist();diary();if(fromHash())$("kyvernisi").scrollIntoView();
+const ro=new ResizeObserver(()=>{dist();hist();diary()});ro.observe($('hs'));
 }</script></body></html>

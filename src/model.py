@@ -1,4 +1,5 @@
 """Σταθμισμένος μέσος όρος και προσομοίωση εκλογών."""
+import base64
 import csv
 import datetime as dt
 from math import sqrt
@@ -158,7 +159,23 @@ def simulate(avg, sd, threshold, n, corr, seed=7):
     return x, seats(x, threshold)
 
 
-def summary(avg, sd, threshold, n, corr):
+def coalitions(s, sample=20000):
+    """Για κάθε συνδυασμό κομμάτων (4096, ένα bit ανά κόμμα): πιθανότητα για 151 έδρες και μεσαίο άθροισμα.
+
+    Η πιθανότητα γράφεται ως ακέραιος: 0 σημαίνει <1%, 101 σημαίνει >99%.
+    """
+    half = lambda cols: np.stack([s[:, [c for b, c in enumerate(cols) if m >> b & 1]].sum(1) for m in range(64)]).astype(np.int16)
+    low, high = half(range(6)), half(range(6, 12))
+    prob, mid = np.zeros(4096, np.uint8), np.zeros(4096, np.uint16)
+    for j in range(64):
+        total = low + high[j]
+        p = (total >= 151).mean(1)
+        prob[j * 64:j * 64 + 64] = np.where(p < 0.01, 0, np.where(p > 0.99, 101, np.clip(np.round(p * 100), 1, 99)))
+        mid[j * 64:j * 64 + 64] = np.median(total[:, :sample], axis=1)
+    return prob, mid
+
+
+def summary(avg, sd, threshold, n, corr, full=False):
     x, s = simulate(avg, sd, threshold, n, corr)
     pct = lambda c: round(float(np.mean(c)) * 100, 1)
     maj = lambda *i: pct(s[:, list(i)].sum(1) >= 151)
@@ -166,8 +183,13 @@ def summary(avg, sd, threshold, n, corr):
     hist = np.bincount(np.clip((s[:, ND] - 1) // 5, 0, 40), minlength=41) / n * 100
     part = {}
     for i, k in enumerate(PARTIES):
-        part[k] = dict(v=round(float(avg[i]), 1), s=[round(float(q)) for q in np.percentile(s[:, i], [10, 50, 90])], inn=pct(s[:, i] > 0))
-    return dict(maj=maj(ND), first=pct(order[:, 0] == ND), second=pct(order[:, 1] == ELAS), psecond=pct(order[:, 1] == PASOK),
+        part[k] = dict(v=round(float(avg[i]), 1), s=[round(float(q)) for q in np.percentile(s[:, i], [10, 50, 90])],
+                       x=[round(float(q), 1) for q in np.percentile(x[:, i], [10, 90])], inn=pct(s[:, i] > 0))
+    more = {}
+    if full:
+        prob, mid = coalitions(s)
+        more = dict(cp=base64.b64encode(prob.tobytes()).decode(), cm=base64.b64encode(mid.astype("<u2").tobytes()).decode())
+    return dict(more, maj=maj(ND), first=pct(order[:, 0] == ND), second=pct(order[:, 1] == ELAS), psecond=pct(order[:, 1] == PASOK),
                 ndpas=maj(ND, PASOK), ndright=maj(ND, EL, FL), left=maj(ELAS, PASOK, KKE, PE, M25), ep=maj(ELAS, PASOK),
                 b25=pct(x[:, ND] < 25), hist=[round(float(v), 2) for v in hist],
                 n=[int(v) for v in np.percentile((s > 0).sum(1), [10, 50, 90])], part=part)

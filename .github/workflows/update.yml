@@ -28,14 +28,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
-      - run: python src/build.py
-      - name: Αποθήκευση νέων δεδομένων από τη Wikipedia
+      - run: python src/build.py --log
+      - name: Αποθήκευση δεδομένων και ημερολογίου
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forecast_log.csv
           git add data/wikipedia.csv 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Νέα δεδομένα από τη Wikipedia"
+            git commit -m "Αυτόματη ενημέρωση δεδομένων και ημερολογίου"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
